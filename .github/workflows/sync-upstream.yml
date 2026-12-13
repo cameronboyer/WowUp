@@ -1,0 +1,39 @@
+name: Sync Upstream and Rebase
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Runs daily at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync master with upstream
+        run: |
+          git remote add upstream https://github.com/WowUp/WowUp.git
+          git fetch upstream master
+          git checkout -B master upstream/master
+          git push origin master --force
+
+      - name: Rebase adfree onto master
+        run: |
+          if git ls-remote --exit-code --heads origin adfree; then
+            git fetch origin adfree
+            git checkout -B adfree origin/adfree
+            git rebase master
+            git push origin adfree --force-with-lease
+          fi
