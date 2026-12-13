@@ -687,3 +687,10 @@ th.mat-header-cell .mat-sort-header-container.mat-sort-header-sorted .mat-sort-h
 }
 
 @import "./controls.scss";
+
+.ad-space {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
